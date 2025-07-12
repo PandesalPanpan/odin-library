@@ -99,3 +99,49 @@ th {
     background-color: #038a57;
     cursor: pointer;
 }
+
+#create-book-form {
+    display: flex;
+    flex-direction: column;
+    width: 30%;
+    margin: auto;
+}
+
+
+
+.btn {
+    border-radius: 20px;
+    color: white;
+    padding: 8px;
+    font-weight: 700;
+}
+
+.action-btns {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.submit-btn {
+    background-color: #04aa6d;
+    border: 1px solid #04aa6d;
+    border-radius: 20px;
+    color: white;
+    padding: 8px;
+    font-weight: 700;
+}
+
+.submit-btn:hover {
+    background-color: #059e66;
+    cursor: pointer;
+}
+
+.close-btn {
+    background-color: #dd2b2b;
+    border: 1px solid #dd2b2b;
+}
+
+.close-btn:hover {
+    background-color: #a01f1f;
+    cursor: pointer;
+}
