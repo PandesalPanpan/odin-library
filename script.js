@@ -27,3 +27,17 @@ function addBookToLibrary(bookName, author, pages, read) {
   myLibrary.push(newBook);
   return myLibrary;
 }
+
+// Function to display the table
+function displayBooks() {
+    const tbody = document.querySelector('tbody');
+
+    const row = document.createElement('tr');
+    row.innerHTML = `
+    <td>Test Name</td>
+    <td>Test Author</td>
+    <td>Test Page</td>
+    <td>Test Read</td>
+    `
+    tbody.appendChild(row);
+}
