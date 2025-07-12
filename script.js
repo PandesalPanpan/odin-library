@@ -1,4 +1,6 @@
-const myLibrary = [];
+const myLibrary = [
+
+];
 
 function Book(name, author, pages, read) {
   // the constructor...
@@ -18,9 +20,6 @@ function Book(name, author, pages, read) {
 
 }
 
-let book1 = new Book('The Hobbit', 'J.R.R. Tolkien', 295, false);
-console.log(book1.info());
-
 function addBookToLibrary(bookName, author, pages, read) {
   // take params, create a book then store it in the array
   let newBook = new Book(bookName, author, pages, read)
@@ -28,16 +27,26 @@ function addBookToLibrary(bookName, author, pages, read) {
   return myLibrary;
 }
 
+addBookToLibrary('The Hobbit', 'J.R.R. Tolkien', 295, false);
+addBookToLibrary('Jollibee', 'Izabelle Mendoza', 602, true);
+addBookToLibrary('Lorem Ipsum', 'Peter Pan', 643, false);
+addBookToLibrary('Tower of Babel', 'Ben Simmons', 644, true);
+addBookToLibrary('The Tall', 'Kawhi Leonard', 342, false);
+
 // Function to display the table
 function displayBooks() {
     const tbody = document.querySelector('tbody');
 
-    const row = document.createElement('tr');
-    row.innerHTML = `
-    <td>Test Name</td>
-    <td>Test Author</td>
-    <td>Test Page</td>
-    <td>Test Read</td>
-    `
-    tbody.appendChild(row);
+    myLibrary.forEach(book => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+        <td>${book.name}</td>
+        <td>${book.author}</td>
+        <td>${book.pages}</td>
+        <td>${book.read ? 'Read' : 'Not Read'}</td>
+        `
+        tbody.appendChild(row);
+    })
 }
+
+displayBooks();
