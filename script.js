@@ -43,7 +43,7 @@ function displayBooks() {
         <td>${book.name}</td>
         <td>${book.author}</td>
         <td>${book.pages}</td>
-        <td>${book.read ? 'Read' : 'Not Read'}</td>
+        <td>${book.read ? '✅' : '❌'}</td>
         `
         tbody.appendChild(row);
     })
