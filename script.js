@@ -49,4 +49,16 @@ function displayBooks() {
     })
 }
 
+const dialog = document.querySelector('dialog');
+const showBtn = document.querySelector('.add-book-btn');
+const closeBtn = document.querySelector('.close-btn');
+
+showBtn.addEventListener('click', () => {
+    dialog.showModal();
+});
+
+closeBtn.addEventListener('click', () => {
+    dialog.close();
+})
+
 displayBooks();

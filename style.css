@@ -103,11 +103,10 @@ th {
 #create-book-form {
     display: flex;
     flex-direction: column;
-    width: 30%;
+    gap: 15px;
+    width: 70%;
     margin: auto;
 }
-
-
 
 .btn {
     border-radius: 20px;
@@ -144,4 +143,12 @@ th {
 .close-btn:hover {
     background-color: #a01f1f;
     cursor: pointer;
+}
+
+dialog {
+    margin: auto auto;
+}
+
+::backdrop {
+  background-color: rgba(0,0,0,0.2);
 }

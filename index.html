@@ -14,27 +14,31 @@
         Add New Book
     </button>
     <!-- Button Dialog Box -->
-    <form id="create-book-form" action="">
-        <label for="name">Book Title:</label>
-        <input id="name" type="text" placeholder="The Hobbit" required autofocus>
-
-        <label for="author">Author:</label>
-        <input id="author" type="text" placeholder="J.K.K. Tolkien" required>
-
-        <label for="pages">Pages:</label>
-        <input id="pages" type="number" min="1" max="9999" required>
-
-        <label for="read">
-            Has Read
-            <input id="read" type="checkbox">
-        </label>
+    <dialog>
+        <form id="create-book-form" action="">
+            <label for="name">Book Title:
+                <input id="name" type="text" placeholder="The Hobbit" required autofocus>
+            </label>
+            
+            <label for="author">Author:
+                <input id="author" type="text" placeholder="J.K.K. Tolkien" required>
+            </label>
+            
+            <label for="pages">Pages:
+                <input id="pages" type="number" placeholder="300"min="1" max="9999" required>
+            </label>
+            
+            <label for="read">
+                Has Read
+                <input id="read" type="checkbox">
+            </label>
         
-
-        <div class="action-btns">
-            <button class="btn submit-btn" type="submit">Submit</button>
-            <button class="btn close-btn" type="button">Close</button>
-        </div>
-    </form>
+            <div class="action-btns">
+                <button class="btn submit-btn" type="submit">Submit</button>
+                <button class="btn close-btn" type="button">Close</button>
+            </div>
+        </form>
+    </dialog>
     <table>
         <thead>
             <tr>
