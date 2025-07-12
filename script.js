@@ -37,6 +37,8 @@ addBookToLibrary('The Tall', 'Kawhi Leonard', 342, false);
 function displayBooks() {
     const tbody = document.querySelector('tbody');
 
+    tbody.innerHTML = ``;
+
     myLibrary.forEach(book => {
         const row = document.createElement('tr');
         row.innerHTML = `
@@ -49,6 +51,8 @@ function displayBooks() {
     })
 }
 
+
+// Dialog Modal in Creating new book UI
 const dialog = document.querySelector('dialog');
 const showBtn = document.querySelector('.add-book-btn');
 const closeBtn = document.querySelector('.close-btn');
@@ -60,5 +64,27 @@ showBtn.addEventListener('click', () => {
 closeBtn.addEventListener('click', () => {
     dialog.close();
 })
+
+// Form Handling
+const form = document.querySelector('#create-book-form');
+
+form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.target);
+
+    addBookToLibrary(
+        formData.get('name'), 
+        formData.get('author'),
+        parseInt(formData.get('pages')),
+        formData.get('read') === 'on' ? true : false,
+    );
+
+    displayBooks();
+
+    document.querySelector('dialog').close();
+
+    form.reset();
+})
+
 
 displayBooks();

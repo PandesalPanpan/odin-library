@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <script src="./script.js" defer></script>
-    <title>Document</title>
+    <title>Library</title>
 </head>
 
 <body>
@@ -17,20 +17,20 @@
     <dialog>
         <form id="create-book-form" action="">
             <label for="name">Book Title:
-                <input id="name" type="text" placeholder="The Hobbit" required autofocus>
+                <input id="name" name="name" type="text" placeholder="The Hobbit" required autofocus>
             </label>
             
             <label for="author">Author:
-                <input id="author" type="text" placeholder="J.K.K. Tolkien" required>
+                <input id="author" name="author" type="text" placeholder="J.K.K. Tolkien" required>
             </label>
             
             <label for="pages">Pages:
-                <input id="pages" type="number" placeholder="300"min="1" max="9999" required>
+                <input id="pages" name="pages" type="number" placeholder="300"min="1" max="9999" required>
             </label>
             
             <label for="read">
                 Has Read
-                <input id="read" type="checkbox">
+                <input id="read" name="read" type="checkbox">
             </label>
         
             <div class="action-btns">
@@ -39,6 +39,7 @@
             </div>
         </form>
     </dialog>
+
     <table>
         <thead>
             <tr>
