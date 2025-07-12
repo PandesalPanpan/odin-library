@@ -83,3 +83,19 @@ th {
     background-color: #04AA6D;
     color: white;
 }
+
+.add-book-btn {
+    display: block;
+    border-radius: 20px;
+    border: #04AA6D;
+    background-color: #04AA6D;
+    color: white;
+    font-weight: 700;
+    padding: 8px;
+    margin: 10px auto;
+}
+
+.add-book-btn:hover {
+    background-color: #038a57;
+    cursor: pointer;
+}
