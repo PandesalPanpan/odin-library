@@ -41,6 +41,7 @@ function displayBooks() {
 
     myLibrary.forEach(book => {
         const row = document.createElement('tr');
+        row.setAttribute('data-book-id', book.id)
         row.innerHTML = `
         <td>${book.name}</td>
         <td>${book.author}</td>
