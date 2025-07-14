@@ -48,6 +48,9 @@ function displayBooks() {
         <td>${book.pages}</td>
         <td>${book.read ? '✅' : '❌'}</td>
         <td>
+          <button type="button" class="btn read-btn">
+          Read
+          </button>
           <button type="button" class="btn delete-btn">
           Delete
           </button>
@@ -57,17 +60,32 @@ function displayBooks() {
     })
 }
 
-// Delete handling
+// Delete handling Single delegation
 document.addEventListener('click', function(event) {
   if (event.target.classList.contains('delete-btn')) {
     const row = event.target.closest('tr');
     const bookId = row.getAttribute('data-book-id');
     
-    
-    console.log(bookId);
     deleteBook(bookId);
   }
+
+  else if (event.target.classList.contains('read-btn')) {
+    const row = event.target.closest('tr');
+    const bookId = row.getAttribute('data-book-id');
+    
+    readBook(bookId);
+  }
 })
+
+function readBook(bookId) {
+  const index = myLibrary.findIndex(book => book.id === bookId);
+  if (index === -1) {
+    throw Error('Book does not exist');
+  }
+
+  myLibrary[index].read = !myLibrary[index].read;
+  displayBooks();
+}
 
 function deleteBook(bookId) {
   // Check if book id is in library and gets its index

@@ -162,3 +162,13 @@ dialog {
   background-color: #9b1919;
   cursor: pointer;
 }
+
+.read-btn {
+  background-color: #3f3fda;
+  border: 1px solid #3f3fda;
+}
+
+.read-btn:hover {
+  background-color: #2a2a9b;
+  cursor: pointer;
+}
