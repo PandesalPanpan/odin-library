@@ -47,9 +47,39 @@ function displayBooks() {
         <td>${book.author}</td>
         <td>${book.pages}</td>
         <td>${book.read ? '✅' : '❌'}</td>
+        <td>
+          <button type="button" class="btn delete-btn">
+          Delete
+          </button>
+        </td>
         `
         tbody.appendChild(row);
     })
+}
+
+// Delete handling
+document.addEventListener('click', function(event) {
+  if (event.target.classList.contains('delete-btn')) {
+    const row = event.target.closest('tr');
+    const bookId = row.getAttribute('data-book-id');
+    
+    
+    console.log(bookId);
+    deleteBook(bookId);
+  }
+})
+
+function deleteBook(bookId) {
+  // Check if book id is in library and gets its index
+  const index = myLibrary.findIndex(book => book.id === bookId);
+  if (index === -1) {
+    throw Error(`Book does not exist`);
+  }
+
+  myLibrary.splice(index, 1);
+  displayBooks();
+
+  
 }
 
 
