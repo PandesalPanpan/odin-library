@@ -1,24 +1,4 @@
-const myLibrary = [
-
-];
-
-/* function Book(name, author, pages, read) {
-  // the constructor...
-  if (!new.target) {
-    throw Error("You must use 'new' keyword when using constructor function");
-  }
-
-  this.id = crypto.randomUUID();
-  this.name = name;
-  this.author = author;
-  this.pages = pages;
-  this.read = read;
-
-  this.info = function() {
-    return `${name} by ${author}, ${pages} pages, ${read ? 'has been read' : 'not yet read'}`;
-  }
-
-} */
+const myLibrary = [];
 
 class Book {
 
@@ -153,3 +133,50 @@ form.addEventListener('submit', (event) => {
 
 
 displayBooks();
+
+class BookValidation {
+  // Book name should be capitalized and is required
+  static checkBookName = (name) => {
+    if (!name) {
+      return false;
+    }
+    const isCapitalized = BookValidation.checkCapitalized(name);
+    return isCapitalized;
+  }
+
+  // Author should be capitalized and is required
+  static checkAuthor = (name) => {
+    if (!name) {
+      return false;
+    }
+    const isCapitalized = BookValidation.checkCapitalized(name);
+    return isCapitalized;
+  }
+
+  // Pages should be positive integers and is required
+  static checkPages = (pages) => {
+    if (!pages) {
+      return false;
+    }
+
+    const pagesNumber = Number(pages);
+    const isNumber = !isNaN(pagesNumber);
+
+    return isNumber && pagesNumber > 0;
+  }
+  
+  // Helper Methods
+  static checkCapitalized = (str) => {
+    if (!str || str.length === 0) return false;
+    return str[0] === str[0].toUpperCase();
+  }
+
+}
+
+window.onload = () => {
+  document.querySelector('#create-book-form #name').oninput = (event) => {
+    console.log(event.target.value);
+  };
+  /* document.querySelector('#create-book-form #author').oninput = BookValidation.checkAuthor;
+  document.querySelector('#create-book-form #pages').oninput = BookValidation.checkPages; */
+}
