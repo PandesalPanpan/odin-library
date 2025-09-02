@@ -172,3 +172,9 @@ dialog {
   background-color: #2a2a9b;
   cursor: pointer;
 }
+
+.error {
+  display: block;
+  font-size: 0.7rem;
+  color: red;
+}
