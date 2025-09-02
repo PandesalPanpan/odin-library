@@ -31,14 +31,14 @@ addBookToLibrary('The Tall', 'Kawhi Leonard', 342, false);
 
 // Function to display the table
 function displayBooks() {
-    const tbody = document.querySelector('tbody');
+  const tbody = document.querySelector('tbody');
 
-    tbody.innerHTML = ``;
+  tbody.innerHTML = ``;
 
-    myLibrary.forEach(book => {
-        const row = document.createElement('tr');
-        row.setAttribute('data-book-id', book.id)
-        row.innerHTML = `
+  myLibrary.forEach(book => {
+    const row = document.createElement('tr');
+    row.setAttribute('data-book-id', book.id)
+    row.innerHTML = `
         <td>${book.name}</td>
         <td>${book.author}</td>
         <td>${book.pages}</td>
@@ -52,23 +52,23 @@ function displayBooks() {
           </button>
         </td>
         `
-        tbody.appendChild(row);
-    })
+    tbody.appendChild(row);
+  })
 }
 
 // Delete handling Single delegation
-document.addEventListener('click', function(event) {
+document.addEventListener('click', function (event) {
   if (event.target.classList.contains('delete-btn')) {
     const row = event.target.closest('tr');
     const bookId = row.getAttribute('data-book-id');
-    
+
     deleteBook(bookId);
   }
 
   else if (event.target.classList.contains('read-btn')) {
     const row = event.target.closest('tr');
     const bookId = row.getAttribute('data-book-id');
-    
+
     readBook(bookId);
   }
 })
@@ -93,7 +93,7 @@ function deleteBook(bookId) {
   myLibrary.splice(index, 1);
   displayBooks();
 
-  
+
 }
 
 
@@ -103,32 +103,38 @@ const showBtn = document.querySelector('.add-book-btn');
 const closeBtn = document.querySelector('.close-btn');
 
 showBtn.addEventListener('click', () => {
-    dialog.showModal();
+  dialog.showModal();
 });
 
 closeBtn.addEventListener('click', () => {
-    dialog.close();
+  dialog.close();
 })
 
 // Form Handling
 const form = document.querySelector('#create-book-form');
 
 form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const formData = new FormData(event.target);
+  event.preventDefault();
+  const formData = new FormData(event.target);
 
-    addBookToLibrary(
-        formData.get('name'), 
-        formData.get('author'),
-        parseInt(formData.get('pages')),
-        formData.get('read') === 'on' ? true : false,
-    );
+  const name = formData.get('name')
+  const author = formData.get('author');
+  const pages = parseInt(formData.get('pages'));
+  const read = formData.get('read') === 'on' ? true : false;
+  const isValid = BookValidation.checkBookName(name) && BookValidation.checkAuthor(author) && BookValidation.checkPages(pages);
 
-    displayBooks();
+  if (!isValid) {
+    alert("You have an invalid information. Please review your inputs");
+    return;
+  }
 
-    document.querySelector('dialog').close();
+  addBookToLibrary(name, author, pages, read);
 
-    form.reset();
+  displayBooks();
+
+  document.querySelector('dialog').close();
+
+  form.reset();
 })
 
 
@@ -164,7 +170,7 @@ class BookValidation {
 
     return isNumber && pagesNumber > 0;
   }
-  
+
   // Helper Methods
   static checkCapitalized = (str) => {
     if (!str || str.length === 0) return false;
@@ -173,10 +179,57 @@ class BookValidation {
 
 }
 
+// Seperation of Concerns, one is validating, one is displaying the error
+class DisplayError {
+  static setErrorMessage = (message, HTMLErrorElement) => {
+    if (
+      !HTMLErrorElement instanceof HTMLSpanElement &&
+      !HTMLErrorElement.classList.contains('error')
+    ) throw Error('HTMLErrorElement must refer to a span with a class of .error')
+
+    HTMLErrorElement.textContent = message;
+  }
+}
+
 window.onload = () => {
+  // Book Name
   document.querySelector('#create-book-form #name').oninput = (event) => {
-    console.log(event.target.value);
+    const isValidBookName = BookValidation.checkBookName(event.target.value);
+    const errorSpan = document.querySelector('#create-book-form #name + span');
+    if (!isValidBookName) {
+      DisplayError.setErrorMessage(
+        'Book Title should be capitalized and not empty',
+        errorSpan
+      )
+    } else {
+      errorSpan.textContent = '';
+    }
   };
-  /* document.querySelector('#create-book-form #author').oninput = BookValidation.checkAuthor;
-  document.querySelector('#create-book-form #pages').oninput = BookValidation.checkPages; */
+
+  // Author
+  document.querySelector('#create-book-form #author').oninput = (event) => {
+    const isValidAuthor = BookValidation.checkAuthor(event.target.value);
+    const errorSpan = document.querySelector('#create-book-form #author + span');
+    if (!isValidAuthor) {
+      DisplayError.setErrorMessage(
+        'Author should be capitalized and not empty',
+        errorSpan
+      )
+    } else {
+      errorSpan.textContent = '';
+    }
+  };
+  document.querySelector('#create-book-form #pages').oninput = (event) => {
+    const isValidPages = BookValidation.checkPages(event.target.value);
+    const errorSpan = document.querySelector('#create-book-form #pages + span');
+    if (!isValidPages) {
+      DisplayError.setErrorMessage(
+        'Pages should be a number and greater than 0',
+        errorSpan
+      )
+    } else {
+      errorSpan.textContent = '';
+    }
+  };
+
 }
